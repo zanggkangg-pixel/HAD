@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ยาความเสี่ยงสูง | High Alert Drugs</title>
+<style>
+  :root {
+    --red: #c0392b;
+    --red-dark: #922b21;
+    --red-light: #fdedec;
+    --red-mid: #e74c3c;
+    --yellow: #f39c12;
+    --yellow-light: #fef9e7;
+    --yellow-dark: #9a6a00;
+    --gray: #5d6d7e;
+    --gray-light: #f4f6f7;
+    --white: #ffffff;
+    --text: #1a1a2e;
+    --text-muted: #6c757d;
+    --border: #e0e0e0;
+    --radius: 10px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Sarabun, sans-serif;
+    background: #f5f5f5;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* === HEADER === */
+  header {
+    background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 60%, var(--yellow) 100%);
+    color: white;
+    padding: 20px 16px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .header-icon {
+    font-size: 32px;
+    line-height: 1;
+  }
+  .header-title h1 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .header-title p {
+    font-size: 13px;
+    opacity: 0.85;
+  }
+  .warning-banner {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  /* === SEARCH & FILTER === */
+  .controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 9px 14px 9px 38px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    background: rgba(255,255,255,0.92);
+    color: var(--text);
+    outline: none;
+  }
+  .search-wrap input::placeholder { color: #aaa; }
+  .search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    font-size: 16px;
+    pointer-events: none;
+  }
+  .filter-select {
+    padding: 9px 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    background: rgba(255,255,255,0.92);
+    color: var(--text);
+    cursor: pointer;
+    outline: none;
+  }
+
+  /* === STATS BAR === */
+  .stats-bar {
+    background: white;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .stats-bar strong { color: var(--red); }
+  .count-badge {
+    background: var(--red-light);
+    color: var(--red);
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* === MAIN CONTENT === */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  /* === DRUG CARD === */
+  .drug-card {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    overflow: hidden;
+    border-left: 5px solid var(--red);
+    transition: box-shadow 0.2s;
+  }
+  .drug-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.13); }
+
+  .card-header {
+    padding: 14px 16px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .card-header-left { flex: 1; }
+  .drug-names {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .generic-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .brand-name {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .card-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .badge-high-alert {
+    background: var(--red);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+  .badge-group {
+    background: var(--yellow-light);
+    color: var(--yellow-dark);
+    border: 1px solid #f0c050;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .toggle-btn {
+    background: var(--gray-light);
+    border: none;
+    border-radius: 6px;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .toggle-btn:hover { background: var(--border); }
+
+  /* === CARD BODY === */
+  .card-body {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--border);
+  }
+  .card-body.open { display: block; }
+
+  .section-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  @media (max-width: 600px) {
+    .section-grid { grid-template-columns: 1fr; }
+  }
+
+  .info-section {
+    background: var(--gray-light);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .info-section.warning-section {
+    background: var(--red-light);
+    border: 1px solid #f5b7b1;
+  }
+  .info-section.prep-section {
+    background: var(--yellow-light);
+    border: 1px solid #f9d89c;
+  }
+  .section-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .warning-section .section-title { color: var(--red-dark); }
+  .prep-section .section-title { color: var(--yellow-dark); }
+  .section-content {
+    font-size: 13.5px;
+    color: var(--text);
+    white-space: pre-line;
+  }
+
+  /* === INDICATION ROW (full width) === */
+  .indication-row {
+    background: #eaf4fb;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 14px;
+    font-size: 13.5px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .indication-row strong {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #1a5276;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+
+  /* === EMPTY STATE === */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+  }
+  .empty-state .emoji { font-size: 48px; margin-bottom: 12px; }
+  .empty-state p { font-size: 16px; }
+
+  /* === FOOTER === */
+  footer {
+    text-align: center;
+    padding: 24px 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="header-icon">⚠️</div>
+    <div class="header-title">
+      <h1>ยาความเสี่ยงสูง</h1>
+      <p>High Alert Drug Information System</p>
+    </div>
+  </div>
+  <div class="warning-banner">
+    🔴 ยาเหล่านี้มีความเสี่ยงสูงต่อผู้ป่วย — ต้องใช้ความระมัดระวังเป็นพิเศษทุกครั้ง
+  </div>
+  <div class="controls">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="ค้นหาชื่อยา, กลุ่มยา..." autocomplete="off">
+    </div>
+    <select class="filter-select" id="groupFilter">
+      <option value="">กลุ่มยาทั้งหมด</option>
+    </select>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <span>แสดง <strong id="countDisplay">0</strong> รายการ</span>
+  <span class="count-badge" id="totalBadge">0 รายการทั้งหมด</span>
+</div>
+
+<main>
+  <div id="drugList"></div>
+</main>
+
+<footer>
+  ข้อมูลนี้ใช้สำหรับบุคลากรทางการแพทย์เท่านั้น<br>
+  อ้างอิง: ISMP, Thai FDA, Hospital Formulary
+</footer>
+
+<script>
+let allDrugs = [];
+let openCards = new Set();
+
+async function loadDrugs() {
+  try {
+    const res = await fetch('drugs.json');
+    allDrugs = await res.json();
+    populateGroupFilter();
+    render();
+  } catch (e) {
+    document.getElementById('drugList').innerHTML =
+      '<div class="empty-state"><div class="emoji">⚠️</div><p>ไม่สามารถโหลดข้อมูลได้<br>กรุณาตรวจสอบไฟล์ drugs.json</p></div>';
+  }
+}
+
+function populateGroupFilter() {
+  const groups = [...new Set(allDrugs.map(d => d.group))].sort();
+  const sel = document.getElementById('groupFilter');
+  groups.forEach(g => {
+    const opt = document.createElement('option');
+    opt.value = g;
+    opt.textContent = g;
+    sel.appendChild(opt);
+  });
+}
+
+function getFiltered() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const grp = document.getElementById('groupFilter').value;
+  return allDrugs.filter(d => {
+    const matchSearch = !q ||
+      d.generic_name.toLowerCase().includes(q) ||
+      d.brand_name.toLowerCase().includes(q) ||
+      d.group.toLowerCase().includes(q) ||
+      d.indication.toLowerCase().includes(q);
+    const matchGroup = !grp || d.group === grp;
+    return matchSearch && matchGroup;
+  });
+}
+
+function render() {
+  const drugs = getFiltered();
+  const list = document.getElementById('drugList');
+
+  document.getElementById('countDisplay').textContent = drugs.length;
+  document.getElementById('totalBadge').textContent = allDrugs.length + ' รายการทั้งหมด';
+
+  if (drugs.length === 0) {
+    list.innerHTML = '<div class="empty-state"><div class="emoji">🔍</div><p>ไม่พบยาที่ค้นหา<br>ลองใช้คำค้นอื่น</p></div>';
+    return;
+  }
+
+  list.innerHTML = drugs.map(d => {
+    const isOpen = openCards.has(d.id);
+    return `
+    <div class="drug-card" id="card-${d.id}">
+      <div class="card-header" onclick="toggleCard(${d.id})">
+        <div class="card-header-left">
+          <div class="drug-names">
+            <span class="generic-name">${d.generic_name}</span>
+            <span class="brand-name">(${d.brand_name})</span>
+          </div>
+          <div class="card-badges">
+            <span class="badge-high-alert">⚠ HIGH ALERT</span>
+            <span class="badge-group">${d.group}</span>
+          </div>
+        </div>
+        <button class="toggle-btn" aria-label="ดูรายละเอียด">${isOpen ? '▲' : '▼'}</button>
+      </div>
+      <div class="card-body ${isOpen ? 'open' : ''}">
+        <div class="indication-row">
+          <strong>ข้อบ่งใช้</strong>
+          <span>${d.indication}</span>
+        </div>
+        <div class="section-grid">
+          <div class="info-section">
+            <div class="section-title">💊 ขนาดยาและวิธีใช้</div>
+            <div class="section-content">${d.dosage}</div>
+          </div>
+          <div class="info-section prep-section">
+            <div class="section-title">🧪 การเตรียมยา/วิธีผสม</div>
+            <div class="section-content">${d.preparation}</div>
+          </div>
+          <div class="info-section warning-section">
+            <div class="section-title">🚨 ข้อควรระวัง/คำเตือน</div>
+            <div class="section-content">${d.warnings}</div>
+          </div>
+          <div class="info-section">
+            <div class="section-title">⚡ ผลข้างเคียง</div>
+            <div class="section-content">${d.side_effects}</div>
+          </div>
+          <div class="info-section" style="grid-column: 1 / -1">
+            <div class="section-title">📦 การเก็บรักษา</div>
+            <div class="section-content">${d.storage}</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleCard(id) {
+  if (openCards.has(id)) openCards.delete(id);
+  else openCards.add(id);
+  render();
+  // scroll back to card
+  setTimeout(() => {
+    const el = document.getElementById('card-' + id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 50);
+}
+
+document.getElementById('searchInput').addEventListener('input', render);
+document.getElementById('groupFilter').addEventListener('change', render);
+
+loadDrugs();
+</script>
+</body>
+</html>

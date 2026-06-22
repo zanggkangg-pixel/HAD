@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "generic_name": "Morphine Sulfate",
+    "brand_name": "MST Continus",
+    "group": "Opioid Analgesics",
+    "alert_level": "high",
+    "indication": "ระงับปวดรุนแรง, มะเร็ง, หลังผ่าตัด",
+    "dosage": "IV: 2–4 mg ทุก 3–4 ชั่วโมง\nOral: 10–30 mg ทุก 4 ชั่วโมง\nInfusion: 1–10 mg/hr (titrate)",
+    "preparation": "เจือจางด้วย NSS หรือ D5W\nความเข้มข้นแนะนำ: 1 mg/mL\nห้ามผสมกับ phenobarbital",
+    "warnings": "ติดตาม respiratory rate ห้ามต่ำกว่า 12 ครั้ง/นาที\nมียา Naloxone พร้อมเสมอ\nระวังในผู้ป่วย renal failure",
+    "side_effects": "หยุดหายใจ, ความดันต่ำ, คลื่นไส้อาเจียน, ท้องผูก, ง่วงซึม",
+    "storage": "เก็บที่อุณหภูมิห้อง, หลีกเลี่ยงแสง\nควบคุม Schedule II"
+  },
+  {
+    "id": 2,
+    "generic_name": "Heparin Sodium",
+    "brand_name": "Heparin",
+    "group": "Anticoagulants",
+    "alert_level": "high",
+    "indication": "DVT, PE, ACS, การป้องกันการแข็งตัวของเลือด",
+    "dosage": "IV bolus: 60–80 units/kg\nInfusion: 12–18 units/kg/hr\nปรับตาม aPTT (60–100 วินาที)",
+    "preparation": "25,000 units ใน 250 mL NSS = 100 units/mL\nใช้ infusion pump เท่านั้น\nห้ามผสมกับยาอื่น",
+    "warnings": "ติดตาม aPTT ทุก 6 ชั่วโมง\nมี Protamine Sulfate พร้อมเสมอ\nระวัง HIT (Heparin-Induced Thrombocytopenia)\nตรวจ platelet ทุก 2–3 วัน",
+    "side_effects": "เลือดออกผิดปกติ, HIT, ผื่น, ตับอักเสบ",
+    "storage": "เก็บที่ 15–30°C\nห้ามแช่แข็ง"
+  },
+  {
+    "id": 3,
+    "generic_name": "Potassium Chloride",
+    "brand_name": "KCl",
+    "group": "Electrolytes",
+    "alert_level": "high",
+    "indication": "แก้ภาวะ Hypokalemia",
+    "dosage": "IV: ไม่เกิน 10–20 mEq/hr\nสูงสุด 40 mEq ต่อครั้ง\nต้องเจือจางเท่านั้น ห้าม IV push",
+    "preparation": "เจือจางให้ความเข้มข้น ≤ 40 mEq/100 mL\nใช้ infusion pump เสมอ\nห้าม inject ตรงโดยเด็ดขาด",
+    "warnings": "ห้าม IV Push เด็ดขาด → หัวใจหยุดเต้น\nติดตาม EKG และ K+ ซีรั่ม\nให้ทาง central line หากเข้มข้น > 40 mEq/100 mL",
+    "side_effects": "หัวใจเต้นผิดจังหวะ, ปวดบริเวณที่ฉีด, หัวใจหยุดเต้น",
+    "storage": "เก็บที่อุณหภูมิห้อง\nแยกเก็บชัดเจน ติด label สีแดง"
+  },
+  {
+    "id": 4,
+    "generic_name": "Insulin Regular",
+    "brand_name": "Actrapid HM",
+    "group": "Insulins",
+    "alert_level": "high",
+    "indication": "DKA, hyperglycemia, hyperkalemia",
+    "dosage": "SC: 0.1 units/kg/hr\nIV infusion DKA: 0.1 units/kg/hr\nSliding scale ตามระดับน้ำตาล",
+    "preparation": "1 unit/mL ใน NSS\nเปลี่ยนถุงทุก 24 ชั่วโมง\nระวัง insulin adsorption บน tubing",
+    "warnings": "ติดตาม DTX ทุก 1–2 ชั่วโมง\nเตรียม 50% Dextrose พร้อมเสมอ\nระวัง hypoglycemia รุนแรง\nตรวจสอบ K+ เนื่องจากอาจเกิด hypokalemia",
+    "side_effects": "Hypoglycemia, hypokalemia, ปวดบริเวณฉีด, น้ำหนักขึ้น",
+    "storage": "ยังไม่เปิด: 2–8°C\nเปิดแล้ว: เก็บที่อุณหภูมิห้องได้ 28 วัน"
+  },
+  {
+    "id": 5,
+    "generic_name": "Warfarin Sodium",
+    "brand_name": "Warfarin",
+    "group": "Anticoagulants",
+    "alert_level": "high",
+    "indication": "AF, DVT, PE, valve prosthesis",
+    "dosage": "Oral: เริ่มต้น 2–5 mg/วัน\nปรับตาม INR เป้าหมาย 2.0–3.0\n(valve prosthesis: 2.5–3.5)",
+    "preparation": "รับประทานช่วงเวลาเดิมทุกวัน\nห้ามบดเม็ดยา",
+    "warnings": "ติดตาม INR สม่ำเสมอ\nมี Vitamin K1 และ FFP พร้อม\nระวัง drug interaction จำนวนมาก\nแจ้งทันตแพทย์/แพทย์ทุกครั้งก่อนผ่าตัด",
+    "side_effects": "เลือดออกทุกระบบ, ผมร่วง, ผิวหนังตาย (หายาก)",
+    "storage": "เก็บที่อุณหภูมิห้อง ป้องกันความชื้น"
+  },
+  {
+    "id": 6,
+    "generic_name": "Concentrated Sodium Chloride 23.4%",
+    "brand_name": "NaCl 23.4%",
+    "group": "Electrolytes",
+    "alert_level": "high",
+    "indication": "Hyponatremia รุนแรง, ภาวะฉุกเฉิน",
+    "dosage": "IV: 1–2 mEq/kg ช้าๆ\nแก้ไข Na+ ไม่เกิน 8–12 mEq/L ใน 24 ชั่วโมง\nต้องเจือจางก่อนเสมอ",
+    "preparation": "เจือจางก่อนให้เสมอ\nให้ทาง central line เท่านั้น\nใช้ infusion pump",
+    "warnings": "ห้าม IV push เด็ดขาด\nแก้เร็วเกินเสี่ยง osmotic demyelination syndrome\nติดตาม Na+ ซีรั่มทุก 2–4 ชั่วโมง",
+    "side_effects": "Osmotic demyelination, phlebitis, hypernatremia, pulmonary edema",
+    "storage": "เก็บที่อุณหภูมิห้อง\nแยกเก็บชัดเจน ติด label แดง"
+  }
+]
